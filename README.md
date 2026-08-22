@@ -310,25 +310,7 @@ Then open a **new** terminal tab to confirm it's back to normal. Keeping your cu
 
 ---
 
-## 11. Common beginner gotchas
-
-- **"I installed a package but Python says it's not found."** You probably forgot to activate your environment first. Check for `(env_name)` in your prompt.
-- **`pyenv install` seems to hang or fail on macOS.** Often it's missing build dependencies. Run:
-  ```bash
-  brew install openssl readline sqlite3 xz zlib tcl-tk
-  ```
-  then retry the install.
-- **`python --version` still shows the old version after `pyenv global`.** Make sure `eval "$(pyenv init -)"` is actually in your shell config and you've restarted the terminal (or run `source ~/.zshrc`).
-- **`pyenv activate` / `pyenv local` doesn't auto-switch.** Make sure `eval "$(pyenv virtualenv-init -)"` is in your shell config, not just `pyenv init -`.
-- **Committing environment files to git by accident.** Add this to `.gitignore`:
-  ```
-  .python-version
-  ```
-  (This is optional — some teams like committing `.python-version` so everyone uses the same version. Just be consistent.)
-
----
-
-## 12. Next steps
+## 11. Next steps
 
 Once this feels comfortable, it's worth exploring:
 - `requirements.txt` (`pip freeze > requirements.txt`) for reproducible installs
