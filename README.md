@@ -2,7 +2,7 @@
 
 A beginner's guide for data science learners who want clean, reproducible Python environments on a Mac.
 
-> 🗺️ **What you'll do, in a nutshell:** install a tool to manage Python *versions* (pyenv), install a tool to manage isolated *project environments* (pyenv-virtualenv), then use both together so every DS project gets its own clean, self-contained Python setup. Roughly 20–30 minutes, most of it waiting for installs.
+> **What you'll do, in a nutshell:** install a tool to manage Python *versions* (pyenv), install a tool to manage isolated *project environments* (pyenv-virtualenv), then use both together so every DS project gets its own clean, self-contained Python setup. Roughly 20–30 minutes, most of it waiting for installs.
 
 ---
 
@@ -22,7 +22,7 @@ Two tools solve these two *separate* problems:
 
 They're not competitors — they're complementary. `pyenv` picks *which Python interpreter* you're using; `virtualenv` creates *a sandbox* using that interpreter so your packages don't leak between projects.
 
-> **Note:** You may have heard of `uv`, which bundles version management + virtual envs + package installing into one very fast tool. It's a great modern option, but this guide sticks to `pyenv` + `virtualenv` since that's a widely-used, stable combo and a good way to understand what's happening under the hood.
+> **Note:** You may have heard of `uv`, which bundles version management + virtual envs + package installing into one very fast tool. It's a great modern option, but this guide sticks to `pyenv` + `virtualenv` since that's a widely-used, stable combo and a good way to understand what's happening under the hood. For me, I am still transitioning to UV...but yeah i still have the feels for this combo (sucker for pain lol)...
 
 ---
 
@@ -173,7 +173,7 @@ This creates an isolated environment called `my_ds_project_env`, built on top of
 pyenv activate my_ds_project_env
 ```
 
-Your terminal prompt should now show `(my_ds_project_env)` at the start of the line. Any package you install now (`pip install pandas`, `pip install scikit-learn`, etc.) stays inside this environment only.
+Your terminal prompt should now show `(my_ds_project_env)` at the start of the line. Any package you install now (`pip install pandas`, `pip install scikit-learn`, etc.) stays inside this environment only. To see what packages u have installed in the environment, u can do `pip list`
 
 ### Deactivate it
 
@@ -250,7 +250,7 @@ If all of these come back as expected, your setup is healthy and you don't need 
 
 ## 10. What even is `.zshrc`, and how do I look inside it?
 
-You've been editing this mysterious `~/.zshrc` file this whole guide — so let's actually explain what it is.
+You've been editing this mysterious `~/.zshrc` file this whole guide — so let's actually explain what the heck it is. When I was starting, I too had a nervous breakdown staring at that shit.
 
 > **In plain English:** `.zshrc` is a startup script that runs automatically *every time you open a new terminal window or tab*. Think of it like a checklist your terminal reads before it lets you type anything — "set up my prompt, remember my shortcuts, and make sure pyenv/virtualenv are switched on." That's why every `eval "$(pyenv init -)"` line we added earlier needs to live here: it's the terminal's way of loading pyenv every single time, not just once.
 
@@ -259,7 +259,7 @@ A few things worth knowing:
 - The leading `.` makes it a **hidden file** — it won't show up in Finder or a normal `ls`, by design (macOS hides most config/dotfiles to avoid clutter)
 - `rc` stands for "run commands" — an old Unix convention for "a file full of setup commands to run"
 
-### 🔍 How to look inside it (without opening a scary text editor)
+### How to look inside it (without opening a scary text editor)
 
 The safest, fastest way — just print the whole file to your terminal:
 ```bash
