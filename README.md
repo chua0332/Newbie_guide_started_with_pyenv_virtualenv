@@ -1,6 +1,6 @@
 # Getting Started with pyenv + virtualenv (macOS)
 
-A beginner's guide for data science learners who want clean, reproducible Python environments on a Mac.
+Guidelines for new data scientists on the team -  who want clean, reproducible Python environments on a Mac.
 
 > **What you'll do, in a nutshell:** install a tool to manage Python *versions* (pyenv), install a tool to manage isolated *project environments* (pyenv-virtualenv), then use both together so every DS project gets its own clean, self-contained Python setup. Roughly 20–30 minutes, most of it waiting for installs.
 
